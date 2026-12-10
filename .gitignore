@@ -1,0 +1,10 @@
+# Arquivos locais de IDE
+.idea/
+.vscode/
+
+# Bancos e arquivos locais do desenvolvimento
+**/*.db
+MEU_MUNDO/connectiondb
+MEU_MUNDO/meu_mundo
+MEU_MUNDO/frontend/node_modules/
+MEU_MUNDO/frontend/dist/
