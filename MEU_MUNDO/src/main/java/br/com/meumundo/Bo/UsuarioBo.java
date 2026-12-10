@@ -2,6 +2,9 @@ package br.com.meumundo.Bo;
 
 import br.com.meumundo.Model.Usuario;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class UsuarioBo {
 
     public void validarUsuario(Usuario usuario) {
