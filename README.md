@@ -76,6 +76,14 @@ PROO/
 └── README.md
 ```
 
+## Diagrama UML
+
+O diagrama abaixo representa o modelo lógico atual do projeto, incluindo entidades, atributos, relacionamentos e visões do banco de dados:
+
+![Diagrama UML do Meu Mundo](./UML/Logical.svg)
+
+Também é possível abrir o arquivo diretamente em [UML/Logical.svg](./UML/Logical.svg).
+
 ## Pré-requisitos
 
 - Java 25 ou superior.
