@@ -2,6 +2,9 @@ package br.com.meumundo.Bo;
 
 import br.com.meumundo.Model.ElementoHistoria;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class ElementoHistoriaBo {
     public void validarHistoriaElemento(ElementoHistoria historiaElemento) {
         if (historiaElemento == null) {
