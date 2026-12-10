@@ -2,6 +2,9 @@ package br.com.meumundo.Bo;
 
 import br.com.meumundo.Model.ElementoVisual;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class ElementoVisualBo {
     public void validarElementoVisual(ElementoVisual elemento) {
 
