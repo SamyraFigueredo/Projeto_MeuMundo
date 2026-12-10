@@ -1,49 +1,8 @@
 package br.com.meumundo.Model;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+@Entity @Table(name="TB_HISTORIA_ELEMENTO",uniqueConstraints=@UniqueConstraint(name="UK_HE_ORDEM",columnNames={"COD_HISTORIA","ORDEM"}))
 public class ElementoHistoria {
-    private Long codElementoHistoria;
-    private Historia historia;
-    private ElementoVisual elementoVisual;
-    private Integer ordem;
-
-    public ElementoHistoria() {
-    }
-
-    public ElementoHistoria(Historia historia, ElementoVisual elementoVisual, Integer ordem) {
-        this.historia = historia;
-        this.elementoVisual = elementoVisual;
-        this.ordem = ordem;
-    }
-
-    public Long getCodElementoHistoria() {
-        return codElementoHistoria;
-    }
-
-    public void setCodElementoHistoria(Long codElementoHistoria) {
-        this.codElementoHistoria = codElementoHistoria;
-    }
-
-    public Historia getHistoria() {
-        return historia;
-    }
-
-    public void setHistoria(Historia historia) {
-        this.historia = historia;
-    }
-
-    public ElementoVisual getElementoVisual() {
-        return elementoVisual;
-    }
-
-    public void setElementoVisual(ElementoVisual elementoVisual) {
-        this.elementoVisual = elementoVisual;
-    }
-
-    public Integer getOrdem() {
-        return ordem;
-    }
-
-    public void setOrdem(Integer ordem) {
-        this.ordem = ordem;
-    }
+ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long codElementoHistoria; @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="COD_HISTORIA",nullable=false) @JsonIgnore private Historia historia; @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="COD_ELEMENTO",nullable=false) private ElementoVisual elementoVisual; @Column(nullable=false) private Integer ordem;
+ public ElementoHistoria(){} public ElementoHistoria(Historia h,ElementoVisual e,Integer o){historia=h;elementoVisual=e;ordem=o;} public Long getCodElementoHistoria(){return codElementoHistoria;} public void setCodElementoHistoria(Long v){codElementoHistoria=v;} public Historia getHistoria(){return historia;} public void setHistoria(Historia v){historia=v;} public ElementoVisual getElementoVisual(){return elementoVisual;} public void setElementoVisual(ElementoVisual v){elementoVisual=v;} public Integer getOrdem(){return ordem;} public void setOrdem(Integer v){ordem=v;}
 }
