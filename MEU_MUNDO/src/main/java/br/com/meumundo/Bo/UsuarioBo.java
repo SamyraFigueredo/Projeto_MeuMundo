@@ -1,27 +1,29 @@
 package br.com.meumundo.Bo;
 
 import br.com.meumundo.Model.Usuario;
+import br.com.meumundo.Exception.RegraNegocioException;
 
 import org.springframework.stereotype.Service;
 
 @Service
-public class UsuarioBo {
+public class UsuarioBo extends BoBase<Usuario> {
 
-    public void validarUsuario(Usuario usuario) {
-        if (usuario == null) {throw new IllegalArgumentException("O usuário não pode ser nulo.");}
-
+    public void validarUsuario(Usuario usuario) { validar(usuario); }
+    @Override
+    protected void validarCampos(Usuario usuario) {
         if (usuario.getNome() == null || usuario.getNome().isBlank()) {
-            throw new IllegalArgumentException("O nome do usuário é obrigatório.");
+            throw new RegraNegocioException("O nome do usuário é obrigatório.");
         }
         if (usuario.getEmail() == null || !usuario.getEmail().matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
-            throw new IllegalArgumentException("Informe um e-mail válido.");
+            throw new RegraNegocioException("Informe um e-mail válido.");
         }
         if (usuario.getSenhaHash() == null || usuario.getSenhaHash().isBlank()) {
-            throw new IllegalArgumentException("A senha é obrigatória.");
+            throw new RegraNegocioException("A senha é obrigatória.");
         }
         if (usuario.getPerfil() == null) {
-            throw new IllegalArgumentException("O perfil do usuário é obrigatório.");
+            throw new RegraNegocioException("O perfil do usuário é obrigatório.");
         }
     }
-    //metodo que recebe um usuario e verifica se os dados necessários estão corretos. Caso alguma regra não seja atendida, uma exceçao será lançada
+    @Override
+    protected String tipoDoObjeto() { return "O usuário"; }
 }

@@ -194,6 +194,15 @@ O repositório possui branches organizadas por área:
 - `feature/frontend`
 - `main`
 
+## Relação com os critérios de avaliação
+
+- **POO:** entidades concretas protegidas com atributos privados, construtores explícitos, enums de domínio, composição entre entidades e a hierarquia `Validador<T>` → `BoBase<T>` → BOs concretas. O fluxo comum de validação usa polimorfismo por sobrescrita de `validarCampos`.
+- **Camadas:** frontend como View, controllers como entrada HTTP, BO como regras de negócio, VO como transporte seguro de dados e Repository como DAO/persistência.
+- **Padrões:** Repository Pattern, Data Transfer Object/VO e Template Method na classe abstrata `BoBase`.
+- **Exceções:** `RegraNegocioException`, `RecursoNaoEncontradoException` e `ApiExceptionHandler` centralizam respostas de erro sem expor exceções genéricas.
+- **Testes:** testes unitários das regras de usuário e história e teste de integração do CRUD do `UsuarioRepository`.
+- **CRUD e Collections:** repositories JPA oferecem operações de persistência; controllers expõem `GET`, `POST`, `PUT` e `DELETE`; listas ordenadas usam `List` e os relacionamentos de entidades usam coleções JPA.
+
 ## Arquivos locais ignorados
 
 Não são versionados:
