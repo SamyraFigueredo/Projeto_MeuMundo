@@ -1,62 +1,8 @@
-
 package br.com.meumundo.Model;
-
+import jakarta.persistence.*;
+@Entity @Table(name="TB_ELEMENTO_VISUAL")
 public class ElementoVisual {
-
-    private Long codElemento;
-    private String nome;
-    private String descricao;
-    private TipoElementoVisual tipo;
-    private String caminhoImagem;
-
-    public ElementoVisual() {
-    }
-
-    public ElementoVisual(String nome, String descricao, TipoElementoVisual tipo, String caminhoImagem) {
-        this.nome = nome;
-        this.descricao = descricao;
-        this.tipo = tipo;
-        this.caminhoImagem = caminhoImagem;
-    }
-
-    // Getters e Setters
-    public Long getCodElemento() {
-        return codElemento;
-    }
-
-    public void setCodElemento(Long codElemento) {
-        this.codElemento = codElemento;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public String getDescricao() {
-        return descricao;
-    }
-
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
-
-    public TipoElementoVisual getTipo() {
-        return tipo;
-    }
-
-    public void setTipo(TipoElementoVisual tipo) {
-        this.tipo = tipo;
-    }
-
-    public String getCaminhoImagem() {
-        return caminhoImagem;
-    }
-
-    public void setCaminhoImagem(String caminhoImagem) {
-        this.caminhoImagem = caminhoImagem;
-    }
+ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long codElemento; @Column(nullable=false,length=120) private String nome; @Column(length=500) private String descricao; @Enumerated(EnumType.STRING) @Column(nullable=false,length=20) private TipoElementoVisual tipo; @Column(length=500) private String caminhoImagem; @Column(nullable=false,length=1) private String ativo="S";
+ public ElementoVisual(){} public ElementoVisual(String nome,String descricao,TipoElementoVisual tipo,String caminhoImagem){this.nome=nome;this.descricao=descricao;this.tipo=tipo;this.caminhoImagem=caminhoImagem;}
+ public Long getCodElemento(){return codElemento;} public void setCodElemento(Long v){codElemento=v;} public String getNome(){return nome;} public void setNome(String v){nome=v;} public String getDescricao(){return descricao;} public void setDescricao(String v){descricao=v;} public TipoElementoVisual getTipo(){return tipo;} public void setTipo(TipoElementoVisual v){tipo=v;} public String getCaminhoImagem(){return caminhoImagem;} public void setCaminhoImagem(String v){caminhoImagem=v;} public String getAtivo(){return ativo;} public void setAtivo(String v){ativo=v;} public boolean isAtivo(){return "S".equalsIgnoreCase(ativo);}
 }
