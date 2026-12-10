@@ -194,5 +194,3 @@ Não são versionados:
 - `dist/`
 - arquivos `.db` do SQLite
 - configurações pessoais de `.idea/` e `.vscode/`
-
-Não há pasta ou arquivo relacionado a OpenAI no projeto.
